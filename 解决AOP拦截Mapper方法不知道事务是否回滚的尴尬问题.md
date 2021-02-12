@@ -35,7 +35,7 @@ easymuti:
 ```
 
 * 2.定义切面，拦截Mapper方法，在环绕方法中实现更新缓存的逻辑，代码如下。
-![注册事务监听器](https://github.com/wujiuye/easymulti-datasource-spring-boot-starter/tx.png)
+![注册事务监听器](https://github.com/wujiuye/easymulti-datasource-spring-boot-starter/blob/master/tx.png)
 
 * TransactionInvokeContext.currentExistTransaction：判断当前调用链路上是否存在事务；
 * TransactionInvokeContext.addCurrentTransactionMethodPopListener：给当前事务绑定一个监听器（PopTransactionListener），当事务提交或者回滚时监听器被调用；
