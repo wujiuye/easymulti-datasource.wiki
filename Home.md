@@ -2,8 +2,6 @@
 
 多数据源动态切换似乎已经成了微服务的标配，做过那么多项目发现每个项目都要配一个动态数据源，都要写一个切面去实现动态切换，因此，我想将这些繁琐的配置封装为starter，拿来即用。
 
-去年我为项目封装过一个支持多数据库类型加sharding-jdbc的动态数据源，如mysql+redshift，但这毕竟是少数，大多数公司都只用mysql，所以就不考虑多数据库类型了，而分库可能更多的是用mycat，因此，我实现的只是一个单数据库类型（mysql）的动态数据源。
-
 easymulti支持主从库模式，如果多于两个数据源，可切换为普通模式使用，普通模式支持最多十个数据源。使用非常简单，只需要简单的在yml中配置数据源，就可以使用动态多数据源，然后在项目中使用注解切换数据源。并且整合了mybatis-plus，不再需要繁琐的配置。
 
 ## 提供两种动态多数据源
@@ -18,7 +16,7 @@ easymulti支持主从库模式，如果多于两个数据源，可切换为普�
 
 ## 连接池
 
-数据库连接池使用的是HikariCP。所有数据源共享同一份连接池的配置，注意，是共用同一份 配置，而不是共用一个连接池。后续的版本将支持除默认共用的数据源配置外，可针对某个数据源 单独配置连接池。后续版本也会支持选择其它非HikariCP的连接池。
+数据库连接池使用的是HikariCP，可针对每个数据源单独配置连接池。
 
 ## 在项目中添加依赖
 
@@ -38,9 +36,7 @@ gradle中使用：
 compile group: 'com.github.wujiuye', name: 'easymulti-datasource-spring-boot-starter', version: '1.0.5'
 ```
 
-需要排除spring boot的数据源自动配置
-
-需要排除其它的start自动配置： `org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration`
+需要排除spring boot的数据源自动配置：`org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration`
 
 ```java
 // 只扫描被@Mapper注解的接口，避免获取service包下的一些service接口
@@ -65,12 +61,6 @@ mybatis-plus:
 ```yaml
 easymuti:
   datasource:
-    # 连接池的配置
-    pool:
-      useConnPool: true
-      maxPoolSize: 10
-      connectionTimeout: 60
-      maxLifetime: 60
     # 配置默认使用的数据源，不配置则默认使用master
     defalutDataSource: master
     # 主数据源
@@ -78,11 +68,23 @@ easymuti:
       jdbcUrl: 
       username: 
       password: 
+      # 连接池的配置
+      pool:
+        useConnPool: true
+        maxPoolSize: 10
+        connectionTimeout: 60
+        maxLifetime: 60
     # 从数据源
     slave:
       jdbcUrl: 
       username: 
       password: 
+      # 连接池的配置
+      pool:
+        useConnPool: true
+        maxPoolSize: 10
+        connectionTimeout: 60
+        maxLifetime: 60
 ```
 
 项目中使用
@@ -115,22 +117,28 @@ public class XxxServiceImpl{
 ```yaml
 easymuti:
   datasource:
-    # 连接池的配置
-    pool:
-      useConnPool: true
-      maxPoolSize: 10
-      connectionTimeout: 60
-      maxLifetime: 60
     # 配置默认使用的数据源，不配置则默认使用master
     defalutDataSource: first
     first:
       jdbcUrl: jdbc:
       username: 
       password: 
+      # 连接池的配置
+      pool:
+        useConnPool: true
+        maxPoolSize: 10
+        connectionTimeout: 60
+        maxLifetime: 60
     second:
       jdbcUrl: 
       username: 
       password: 
+      # 连接池的配置
+      pool:
+        useConnPool: true
+        maxPoolSize: 10
+        connectionTimeout: 60
+        maxLifetime: 60
     third:
       jdbcUrl: 
       username: 
