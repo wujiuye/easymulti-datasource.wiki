@@ -1,10 +1,6 @@
-# [easymulti-datasource-spring-boot-starter](https://github.com/wujiuye/easymulti-datasource-spring-boot-starter)
+# [easymulti-datasource-mybatis](https://github.com/wujiuye/easymulti-datasource)
 
-多数据源动态切换似乎已经成了微服务的标配，做过那么多项目发现每个项目都要配一个动态数据源，都要写一个切面去实现动态切换，因此，我想将这些繁琐的配置封装为starter，拿来即用。
-
-easymulti支持主从库模式，如果多于两个数据源，可切换为普通模式使用，普通模式支持最多十个数据源。使用非常简单，只需要简单的在yml中配置数据源，就可以使用动态多数据源，然后在项目中使用注解切换数据源。并且整合了mybatis-plus，不再需要繁琐的配置。
-
-## 提供两种动态多数据源
+## 两种动态多数据源模式
 * 1、主从数据源
 * 2、非主从的多数据源
 
@@ -25,15 +21,15 @@ maven中使用：
 <!-- https://mvnrepository.com/artifact/com.github.wujiuye/easymulti-datasource-spring-boot-starter -->
 <dependency>
     <groupId>com.github.wujiuye</groupId>
-    <artifactId>easymulti-datasource-spring-boot-starter</artifactId>
-    <version>1.0.5</version>
+    <artifactId>easymulti-datasource-mybatis</artifactId>
+    <version>${version}</version>
 </dependency>
 ```
 
 gradle中使用：
 ```
 // https://mvnrepository.com/artifact/com.github.wujiuye/miniexcel
-compile group: 'com.github.wujiuye', name: 'easymulti-datasource-spring-boot-starter', version: '1.0.5'
+compile group: 'com.github.wujiuye', name: 'easymulti-datasource-mybatis', version: '${version}'
 ```
 
 需要排除spring boot的数据源自动配置：`org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration`
