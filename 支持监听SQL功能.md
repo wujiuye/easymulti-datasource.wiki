@@ -50,3 +50,7 @@ public class TestTableFieldObserver implements TableFieldObserver , Initializing
 
 }
 ```
+
+`observe`方法在监听到`sql`时被同步调用，该方法返回的`AsyncConsumer`则在事务提交后被回调调用，如果事务回滚了则不会被调用。
+
+如果调用链路上出现多个事务，那么根据事务的传播机制，只在当前方法所在事务提交时才会回调注册在该事务上的所有`AsyncConsumer`。
